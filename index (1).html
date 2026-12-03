@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Nikitha Praveen, Computer Science and Engineering student." />
+  <title>Nikitha Praveen | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf8ff;
+      --surface: #ffffff;
+      --surface-soft: #f1ebff;
+      --ink: #27213a;
+      --muted: #716b80;
+      --purple: #8b6bd6;
+      --purple-dark: #6346ad;
+      --line: #e9e2f4;
+      --shadow: 0 18px 50px rgba(74, 51, 117, .09);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: "DM Sans", sans-serif; line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px);
+      background: rgba(250,248,255,.88); border-bottom: 1px solid rgba(233,226,244,.8);
+    }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font: 800 1.1rem Manrope, sans-serif; letter-spacing: -.04em; }
+    .brand span { color: var(--purple); }
+    .navlinks { display: flex; gap: 24px; align-items: center; font-size: .9rem; color: var(--muted); }
+    .navlinks a:hover { color: var(--purple-dark); }
+    .menu { display:none; border:1px solid var(--line); background:white; border-radius:12px; padding:8px 12px; color:var(--ink); }
+    .hero { padding: 92px 0 76px; }
+    .hero-grid { display:grid; grid-template-columns: 1.35fr .65fr; align-items:center; gap:55px; }
+    .eyebrow { display:inline-flex; gap:9px; align-items:center; color:var(--purple-dark); background:var(--surface-soft); border:1px solid #e7dcfb; padding:8px 13px; border-radius:99px; font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+    .dot { width:8px; height:8px; background:#8dcb9b; border-radius:50%; box-shadow:0 0 0 4px #e3f4e7; }
+    h1,h2,h3 { font-family:Manrope,sans-serif; line-height:1.15; letter-spacing:-.045em; }
+    h1 { font-size:clamp(2.8rem, 6vw, 5.2rem); margin:22px 0 18px; }
+    h1 em { color:var(--purple); font-style:normal; }
+    .lead { max-width:650px; font-size:1.12rem; color:var(--muted); }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:13px; margin-top:30px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:13px 19px; border-radius:13px; font-weight:700; font-size:.92rem; transition:.2s; border:1px solid var(--line); }
+    .btn.primary { background:var(--purple); color:white; border-color:var(--purple); box-shadow:0 10px 22px rgba(139,107,214,.22); }
+    .btn.primary:hover { background:var(--purple-dark); transform:translateY(-2px); }
+    .btn.secondary { background:white; }
+    .btn.secondary:hover { border-color:var(--purple); color:var(--purple-dark); }
+    .profile-card { background:linear-gradient(145deg,#eee6ff,#fff 72%); border:1px solid #e7def5; border-radius:30px; padding:28px; box-shadow:var(--shadow); position:relative; overflow:hidden; }
+    .profile-card:before { content:""; position:absolute; width:210px;height:210px;border-radius:50%;background:#d9c9ff;opacity:.35;right:-85px;top:-85px; }
+    .avatar { width:112px;height:112px;border-radius:28px;background:linear-gradient(135deg,#b9a0f2,#8163c8);display:grid;place-items:center;color:white;font:800 2.4rem Manrope;position:relative; }
+    .profile-card h3 { font-size:1.35rem; margin:22px 0 4px; }
+    .profile-card p { margin:0; color:var(--muted); font-size:.94rem; }
+    .mini-tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+    .tag { font-size:.77rem; padding:7px 10px; border-radius:99px; background:#fff; color:#67548f; border:1px solid #e6def3; }
+    section { padding:74px 0; }
+    .section-head { max-width:690px; margin-bottom:32px; }
+    .kicker { color:var(--purple-dark); text-transform:uppercase; letter-spacing:.12em; font-size:.76rem; font-weight:800; }
+    h2 { font-size:clamp(2rem,4vw,3rem); margin:9px 0 12px; }
+    .section-head p { color:var(--muted); margin:0; }
+    .about-grid { display:grid; grid-template-columns:1.2fr .8fr; gap:22px; }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:27px; box-shadow:0 8px 28px rgba(74,51,117,.045); }
+    .card p { color:var(--muted); margin:0; }
+    .facts { display:grid; gap:14px; }
+    .fact { display:flex; justify-content:space-between; gap:15px; border-bottom:1px solid var(--line); padding-bottom:12px; font-size:.92rem; }
+    .fact:last-child { border:0; padding:0; }
+    .fact span:first-child { color:var(--muted); }
+    .fact strong { text-align:right; }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:17px; }
+    .skill-card { padding:22px; }
+    .icon { width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:var(--surface-soft);font-size:1.2rem;margin-bottom:17px; }
+    .skill-card h3,.project h3 { margin:0 0 8px; font-size:1.12rem; letter-spacing:-.025em; }
+    .skill-card p,.project p { color:var(--muted); font-size:.91rem; margin:0; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+    .chips span { background:#f6f2fc; color:#67548f; padding:6px 9px; border-radius:8px; font-size:.76rem; }
+    .projects { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+    .project { padding:26px; display:flex; flex-direction:column; min-height:255px; }
+    .project-top { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px; }
+    .project-label { color:var(--purple-dark); background:var(--surface-soft); border-radius:99px; padding:6px 10px; font-size:.73rem; font-weight:700; }
+    .status { font-size:.73rem; color:#8a6b32; background:#fff6df; border-radius:99px; padding:6px 10px; }
+    .project .chips { margin-top:auto; padding-top:20px; }
+    .timeline { display:grid; gap:16px; }
+    .timeline-item { display:grid; grid-template-columns:145px 1fr; gap:22px; padding:22px 0; border-bottom:1px solid var(--line); }
+    .timeline-item:last-child { border:0; }
+    .timeline-date { color:var(--purple-dark); font-weight:700; font-size:.86rem; }
+    .timeline-item h3 { margin:0 0 6px; font-size:1.05rem; }
+    .timeline-item p { margin:0; color:var(--muted); font-size:.91rem; }
+    .contact-box { background:linear-gradient(135deg,#eee7ff,#fff); border:1px solid #e6ddf4; border-radius:28px; padding:38px; display:flex; align-items:center; justify-content:space-between; gap:25px; }
+    .contact-box h2 { margin-top:0; }
+    .contact-box p { color:var(--muted); margin-bottom:0; max-width:560px; }
+    footer { padding:28px 0; color:var(--muted); font-size:.82rem; }
+    footer .wrap { display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
+    .note { font-size:.82rem; color:var(--muted); margin-top:18px; }
+    @media(max-width:800px) {
+      .hero-grid,.about-grid { grid-template-columns:1fr; }
+      .hero { padding:65px 0 55px; }
+      .profile-card { max-width:480px; }
+      .grid-3 { grid-template-columns:repeat(2,1fr); }
+      .contact-box { align-items:flex-start; flex-direction:column; }
+    }
+    @media(max-width:600px) {
+      .navlinks { display:none; position:absolute; top:71px; left:0; right:0; padding:18px 22px; background:#faf8ff; border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; }
+      .navlinks.open { display:flex; }
+      .menu { display:block; }
+      .grid-3,.projects { grid-template-columns:1fr; }
+      .timeline-item { grid-template-columns:1fr; gap:5px; }
+      .card { padding:22px; }
+      .contact-box { padding:26px; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#home">NIKITHA<span>.</span></a>
+      <button class="menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
+      <div class="navlinks" id="navlinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+        <a href="#journey">Journey</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Internships · Placements · Networking · Opportunities</div>
+        <h1>Hi, I'm<br><em>Nikitha Praveen.</em></h1>
+        <p class="lead">Computer Science and Engineering student exploring the world of technology, cybersecurity and project management. I enjoy learning by building, collaborating and turning ideas into practical projects.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#projects">Explore my work <span>↗</span></a>
+          <a class="btn secondary" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <aside class="profile-card">
+        <div class="avatar">NP</div>
+        <h3>Curious mind. Growing skillset.</h3>
+        <p>Learning today, building for tomorrow.</p>
+        <div class="mini-tags">
+          <span class="tag">CSE</span><span class="tag">Cybersecurity</span>
+          <span class="tag">Project Management</span><span class="tag">Web Projects</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">A little about me</div>
+        <h2>Technology, teamwork & continuous learning.</h2>
+        <p>I'm building a strong foundation in computer science while exploring how technology and organised teamwork can solve real problems.</p>
+      </div>
+      <div class="about-grid">
+        <div class="card">
+          <p>I'm currently pursuing a B.Tech in Computer Science and Engineering at Rajagiri School of Engineering & Technology. My learning so far includes object-oriented programming with Java and hands-on work on web-based projects.</p>
+          <br>
+          <p>I'm especially interested in cybersecurity and the planning, coordination and delivery side of technology projects. I'm building this portfolio for internships, placements, networking and other learning opportunities. I hope to contribute thoughtfully, learn from experienced teams and grow through practical experience.</p>
+        </div>
+        <div class="card facts">
+          <div class="fact"><span>Education</span><strong>B.Tech, CSE</strong></div>
+          <div class="fact"><span>Institution</span><strong>Rajagiri School of Engineering & Technology</strong></div>
+          <div class="fact"><span>Currently learning</span><strong>Programming & Cybersecurity</strong></div>
+          <div class="fact"><span>Career interests</span><strong>Technology · Project Management</strong></div>
+          <div class="fact"><span>Location</span><strong>Kerala, India</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">What I'm developing</div>
+        <h2>Skills & areas of interest</h2>
+        <p>A growing toolkit built through coursework, independent learning and project practice.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card skill-card"><div class="icon">⌨️</div><h3>Programming</h3><p>Building programming fundamentals and practising problem-solving.</p><div class="chips"><span>Java</span><span>OOP concepts</span></div></article>
+        <article class="card skill-card"><div class="icon">🌐</div><h3>Web development</h3><p>Creating and improving responsive, user-focused web interfaces.</p><div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></article>
+        <article class="card skill-card"><div class="icon">🛡️</div><h3>Cybersecurity</h3><p>Exploring cybersecurity concepts and developing a stronger technical foundation.</p><div class="chips"><span>Learning</span><span>Security fundamentals</span></div></article>
+        <article class="card skill-card"><div class="icon">📋</div><h3>Planning & organisation</h3><p>Interested in coordinating tasks, timelines and team progress.</p><div class="chips"><span>Planning</span><span>Organisation</span></div></article>
+        <article class="card skill-card"><div class="icon">🤝</div><h3>Collaboration</h3><p>Learning to contribute across project tasks and work towards shared outcomes.</p><div class="chips"><span>Teamwork</span><span>Communication</span></div></article>
+        <article class="card skill-card"><div class="icon">🚀</div><h3>Project thinking</h3><p>Interested in connecting technical work with practical goals and delivery.</p><div class="chips"><span>Project Management</span><span>Problem-solving</span></div></article>
+      </div>
+      <p class="note">Skill levels are intentionally not rated. Add tools, languages and proficiency levels as you gain experience.</p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Selected work</div>
+        <h2>Projects I'm building</h2>
+        <p>A snapshot of my practical learning. Project descriptions can be updated as features are completed.</p>
+      </div>
+      <div class="projects">
+        <article class="card project">
+          <div class="project-top"><span class="project-label">Personal project</span><span class="status">In progress</span></div>
+          <h3>LifeSpace — Student Life Dashboard</h3>
+          <p>A customisable student companion website designed to bring academics, tasks, career goals, hobbies and personal organisation into one space.</p>
+          <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>UI design</span></div>
+        </article>
+        <article class="card project">
+          <div class="project-top"><span class="project-label">Hackathon project</span><span class="status">In progress</span></div>
+          <h3>AI-Powered Video Editor</h3>
+          <p>A voice-enabled video editing concept. My focus has included the frontend, video preview and editing interface, and video-processing features.</p>
+          <div class="chips"><span>Frontend</span><span>Video processing</span><span>JavaScript</span><span>Team project</span></div>
+        </article>
+      </div>
+      <p class="note">Add GitHub links, demo links, screenshots and a short “what I learned” note for each project when ready.</p>
+    </div>
+  </section>
+
+  <section id="journey">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Education & recognition</div>
+        <h2>My learning journey</h2>
+        <p>Milestones that reflect my commitment to learning and improving.</p>
+      </div>
+      <div class="card timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">Current</div>
+          <div><h3>B.Tech — Computer Science & Engineering</h3><p>Rajagiri School of Engineering & Technology · Add expected graduation year</p></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Academic achievement</div>
+          <div><h3>College Merit Award</h3><p>Recognised for achieving A+ / S grades in Semester 1 and Semester 2.</p></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Workshops & competitions</div>
+          <div><h3>Certificates of participation / achievement</h3><p>Certificates received through a workshop and a competition. Add the official event names, dates and certificate links.</p></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Coursework</div>
+          <div><h3>Object-Oriented Programming with Java</h3><p>Studied core OOP concepts as part of my computer science learning.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <div>
+          <div class="kicker">Let's connect</div>
+          <h2>Open to learning opportunities.</h2>
+          <p>I'm interested in internships, collaborative projects, hackathons and opportunities to grow as a technology student.</p>
+        </div>
+        <a class="btn primary" href="mailto:YOUR_EMAIL@example.com">Email me ↗</a>
+      </div>
+      <p class="note">Replace the email and add your LinkedIn, GitHub and resume links before publishing.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Nikitha Praveen</span>
+    <span>Designed with care · Lavender portfolio</span>
+  </div>
+</footer>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+  const menuBtn = document.getElementById("menuBtn");
+  const navlinks = document.getElementById("navlinks");
+  menuBtn.addEventListener("click", () => navlinks.classList.toggle("open"));
+  navlinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => navlinks.classList.remove("open")));
+</script>
+</body>
+</html>
